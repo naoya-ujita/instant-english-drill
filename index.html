@@ -3249,6 +3249,52 @@ const QUESTIONS = [
   { id: "EC1201-037", type: "kana", prompt: "overcome", answer: "オウヴァ[カ]ム", lesson: "EC1201", hint: "最後の音節に強勢", note: "oh-ver-KUM。「カム」は come と同じ音", tag: "発音・強勢", priority: 2 },
   { id: "EC1201-038", type: "kana", prompt: "positive", answer: "[パ]ズィティヴ", lesson: "EC1201", hint: "最初の音節に強勢", note: "PAH-zuh-tiv。「ポ」は「パ」寄りの「ア」", tag: "発音", priority: 2 },
   { id: "EC1201-039", type: "kana", prompt: "schedule", answer: "[ス]ケジュール", lesson: "EC1201", hint: "最初の音節に強勢（米音）", note: "SKEJ-ool。「シェ」ではなく「スケ」", tag: "発音", priority: 3 },
+  // Lesson EC1201B: 和文英訳
+  { id: "EC1201B-01", type: "trans", prompt: "「導かれた・案内された（guide の過去分詞）」を英語で言うと？", answer: "guided", lesson: "EC1201B", hint: "「説明された」ではない", note: "explain（説明する）と取り違えた", tag: "単語", priority: 1 },
+  { id: "EC1201B-02", type: "trans", prompt: "「部門・分割」を英語で言うと？", answer: "division", lesson: "EC1201B", hint: "リビジョン（改訂）とは別語", note: "ディビジョン", tag: "単語", priority: 1 },
+  { id: "EC1201B-03", type: "trans", prompt: "「解雇する」を英語で言うと？", answer: "fire", lesson: "EC1201B", hint: "退職は resign", note: "「退職する」は resign", tag: "単語", priority: 1 },
+  { id: "EC1201B-04", type: "trans", prompt: "「提出する」を英語で言うと？", answer: "submit", lesson: "EC1201B", hint: "退院（discharge）とは別語", note: "submit a report＝レポートを提出する", tag: "単語", priority: 1 },
+  { id: "EC1201B-05", type: "trans", prompt: "「掃く・一掃する」を英語で言うと？", answer: "sweep", lesson: "EC1201B", hint: "「綺麗にする」は clean", note: "save（保存する）と聞き違えた", tag: "単語", priority: 2 },
+  { id: "EC1201B-06", type: "trans", prompt: "「編集する」を英語で言うと？", answer: "edit", lesson: "EC1201B", hint: "「作成する」は create", note: "最初に create と答えた", tag: "単語", priority: 2 },
+  // Lesson EC1201B: 穴埋め
+  { id: "EC1201B-07", type: "blank", prompt: "We need to ___ our budget for the next fiscal year.", answer: "finalize", lesson: "EC1201B", hint: "「最終確定する」", note: "find out（探す）と誤答した", tag: "シャドーイング", priority: 1 },
+  // Lesson EC1201B: 和文英訳
+  { id: "EC1201B-08", type: "trans", prompt: "IT部門はまだ数字を最終確定中です。", answer: "The IT department is still finalizing their numbers.", lesson: "EC1201B", hint: "still ＋ 現在進行形", note: "finalizing を聞き取れていなかった", tag: "シャドーイング", priority: 2 },
+  { id: "EC1201B-09", type: "trans", prompt: "ITはプロジェクトが予測不可能なため、直前に調整が入ることが多いです。", answer: "They always have last-minute adjustments because of how unpredictable their projects are.", lesson: "EC1201B", hint: "unpredictable＝予測不可能な", note: "policies と誤認した", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-10", type: "trans", prompt: "経営陣向けレビューに向けて、すべてが整っていることを確実にする必要があります。", answer: "We need to ensure everything is in place for the executive review.", lesson: "EC1201B", hint: "in place＝準備が整って", note: "accessible と誤認した", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-11", type: "trans", prompt: "カンファレンスの早期登録割引がありますよね？", answer: "There's a discount for early registration for the conference, isn't there?", lesson: "EC1201B", hint: "early", note: "early を聞き落とした", tag: "シャドーイング", priority: 2 },
+  // Lesson EC1201B: 穴埋め
+  { id: "EC1201B-12", type: "blank", prompt: "Yes, until the end of the ___.", answer: "month", lesson: "EC1201B", hint: "「月末まで」", note: "course と誤答した", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-13", type: "blank", prompt: "Because I bought two ___ of shoes.（靴を2足買ったので）", answer: "pairs", lesson: "EC1201B", hint: "a pair of ～（1組の～）", note: "trail（小道）と聞き違えた", tag: "シャドーイング", priority: 1 },
+  // Lesson EC1201B: 和文英訳
+  { id: "EC1201B-14", type: "trans", prompt: "メールで書類を送っていただけますか？", answer: "Would it be possible for you to send me the documents by email?", lesson: "EC1201B", hint: "documents は複数形", note: "単数の document と言った", tag: "シャドーイング", priority: 2 },
+  { id: "EC1201B-15", type: "trans", prompt: "1時間以内にお送りします。", answer: "Sure, I will, within an hour.", lesson: "EC1201B", hint: "within＝〜以内に", note: "This is an hour と誤答した", tag: "シャドーイング", priority: 1 },
+  // Lesson EC1201B: 誤文訂正
+  { id: "EC1201B-16", type: "correct", prompt: "Please use the alternative entrance on School Street.", answer: "Please use the alternate entrance on School Street.", lesson: "EC1201B", hint: "alternate＝代わりの", note: "alternative（代替案）と言った", tag: "リスニング", priority: 1 },
+  // Lesson EC1201B: 和文英訳
+  { id: "EC1201B-17", type: "trans", prompt: "安全と他の人の保護のため、掲示されたサインに従ってください。", answer: "For your safety and the protection of others, please adhere to all posted signs.", lesson: "EC1201B", hint: "adhere to＝〜に従う", note: "「遵守する」は正解", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-18", type: "trans", prompt: "立入制限区域には入らないでください。", answer: "Avoid entering restricted areas.", lesson: "EC1201B", hint: "restricted＝立入制限の", note: "「規制された」は近い表現", tag: "リスニング", priority: 2 },
+  // Lesson EC1201B: 穴埋め
+  { id: "EC1201B-19", type: "blank", prompt: "The escalators will be out of ___ after 5 PM each day.", answer: "service", lesson: "EC1201B", hint: "out of service＝使用停止", note: "数字・時刻の聞き取りが不安定だった", tag: "リスニング", priority: 2 },
+  // Lesson EC1201B: 和文英訳
+  { id: "EC1201B-20", type: "trans", prompt: "このエレベーターはモールの全フロアにアクセスできます。", answer: "This elevator provides access to all floors of the mall.", lesson: "EC1201B", hint: "floors", note: "fours と誤認した", tag: "リスニング", priority: 1 },
+  { id: "EC1201B-21", type: "trans", prompt: "建設作業員の安全を確保するためです。", answer: "This is to ensure the safety of construction workers.", lesson: "EC1201B", hint: "ensure the safety of", note: "contractor と誤認した", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-22", type: "trans", prompt: "本工事は、お客様のショッピング体験を向上させることを目的としています。", answer: "This renovation is aimed at enhancing your shopping experience.", lesson: "EC1201B", hint: "enhance＝高める", note: "aimed at ＋ ～ing の形", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-23", type: "trans", prompt: "工事には、店舗スペースの拡張と新しい設備の導入が含まれます。", answer: "Construction will include the expansion of shop spaces and the introduction of new amenities.", lesson: "EC1201B", hint: "amenities＝設備", note: "amenities を聞き落とした", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-24", type: "trans", prompt: "英語以外の言語でのサポートについては、カスタマーサービスにお電話ください。", answer: "For assistance in languages other than English, please call our customer service.", lesson: "EC1201B", hint: "For assistance in ～", note: "文頭の For と please のつながり", tag: "リスニング", priority: 2 },
+  // Lesson EC1201B: カタカナ発音
+  { id: "EC1201B-25", type: "kana", prompt: "flash", answer: "[フラ]ッシュ", lesson: "EC1201B", hint: "「フ」は下唇を軽く噛む", note: "/flæʃ/。splash（スプラッシュ）と取り違えた", tag: "単語", priority: 1 },
+  { id: "EC1201B-26", type: "kana", prompt: "submit", answer: "サブ[ミ]ット", lesson: "EC1201B", hint: "強勢は後ろ", note: "/səbˈmɪt/。「サ」を強く読まない", tag: "単語", priority: 2 },
+  { id: "EC1201B-27", type: "kana", prompt: "division", answer: "ディ[ヴィ]ジョン", lesson: "EC1201B", hint: "「ジ」は /ʒ/", note: "/dɪˈvɪʒən/。revision（リビジョン）と混同した", tag: "単語", priority: 1 },
+  { id: "EC1201B-28", type: "kana", prompt: "floor", answer: "[フロ]ア", lesson: "EC1201B", hint: "語末の r", note: "/flɔːr/。four（フォア）と取り違えた", tag: "リスニング", priority: 1 },
+  { id: "EC1201B-29", type: "kana", prompt: "month", answer: "[マ]ンス", lesson: "EC1201B", hint: "語末 th は舌を歯の間に", note: "/mʌnθ/。course と混同した", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-30", type: "kana", prompt: "pair", answer: "[ペ]ア", lesson: "EC1201B", hint: "「ペア」と読む", note: "/pɛər/。trail（トレイル）と聞き違えた", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-31", type: "kana", prompt: "finalize", answer: "[ファイ]ナライズ", lesson: "EC1201B", hint: "強勢は fi-", note: "/ˈfaɪnəlaɪz/。find out と混同した", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-32", type: "kana", prompt: "unpredictable", answer: "アンプリ[ディ]クタブル", lesson: "EC1201B", hint: "強勢は -dic-", note: "/ˌʌnprɪˈdɪktəbl/。語中の強勢を外さない", tag: "シャドーイング", priority: 1 },
+  { id: "EC1201B-33", type: "kana", prompt: "alternate", answer: "[オ]ールターネット", lesson: "EC1201B", hint: "形容詞は前に強勢", note: "/ˈɔːltərnət/。alternative（オルタナティブ）と混同した", tag: "リスニング", priority: 1 },
+  { id: "EC1201B-34", type: "kana", prompt: "adhere", answer: "アド[ヒ]ア", lesson: "EC1201B", hint: "強勢は後ろ（hear）", note: "/ədˈhɪər/。「アドヒアー」と伸ばす", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-35", type: "kana", prompt: "restricted", answer: "リス[トリ]クティッド", lesson: "EC1201B", hint: "強勢は -strict-", note: "/rɪˈstrɪktɪd/。語末 -ed は「ド」", tag: "リスニング", priority: 2 },
+  { id: "EC1201B-36", type: "kana", prompt: "ensure", answer: "イン[シュ]ア", lesson: "EC1201B", hint: "冒頭 en は「イン」", note: "/ɪnˈʃʊər/。「エ」と読まない", tag: "シャドーイング", priority: 2 },
   // Lesson PC1105: 和文英訳
   { id: "PC1105-01", type: "trans", prompt: "すみません、今のお話は私宛てでしたか、それとも娘宛てでしたか？", answer: "Sorry, was that for me or for my daughter?", lesson: "PC1105", hint: "was that for ~ or ~", note: "誰宛てか分からないときの安全弁", tag: "聞き返し", priority: 1 },
   { id: "PC1105-02", type: "trans", prompt: "つまり、次回ワークブックの12ページをやってくればいいんですね？", answer: "So, you mean we should review page 12 for next time?", lesson: "PC1105", hint: "So, you mean we should ~?", note: "結論だけオウム返し", tag: "確認", priority: 1 },
@@ -3364,7 +3410,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3372,7 +3418,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "122";   // 診断表示用
+const APP_VER = "123";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
