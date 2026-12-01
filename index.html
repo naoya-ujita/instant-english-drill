@@ -3206,6 +3206,49 @@ const QUESTIONS = [
   { id: "EC1123C-28", type: "kana", prompt: "furniture", answer: "[ファ]ーニチャー", lesson: "EC1123C", hint: "「ファー」を強く伸ばす", note: "sell some furniture の中で使う", tag: "発音", priority: 3 },
   { id: "EC1123C-29", type: "kana", prompt: "truck", answer: "ト[ラ]ック", lesson: "EC1123C", hint: "「ラ」を強めに", note: "引っ越し関連の語", tag: "発音", priority: 3 },
   { id: "EC1123C-30", type: "kana", prompt: "months", answer: "[マ]ンス", lesson: "EC1123C", hint: "th は「ス」", note: "Months. In months. と言い直した", tag: "発音", priority: 2 },
+  // Lesson EC1201: 誤文訂正
+  { id: "EC1201-001", type: "correct", prompt: "How have you met everyone yet?", answer: "Have you met everyone yet?", lesson: "EC1201", hint: "「How」は不要", note: "「〜しましたか」は Have + 主語 + 過去分詞", tag: "現在完了・疑問文", priority: 1 },
+  { id: "EC1201-002", type: "correct", prompt: "I've been here, I've been here for 2 years.", answer: "I've been here for 2 years.", lesson: "EC1201", hint: "同じ文を繰り返さない", note: "言いよどみで二度言うと冗長に聞こえる", tag: "言い直し", priority: 2 },
+  { id: "EC1201-003", type: "correct", prompt: "I've see the projects.", answer: "I've seen the projects.", lesson: "EC1201", hint: "see の過去分詞", note: "see - saw - seen", tag: "不規則変化", priority: 1 },
+  { id: "EC1201-004", type: "correct", prompt: "I've been about 5 years.", answer: "I've been here for 5 years.", lesson: "EC1201", hint: "期間は for", note: "「〜の間ずっと」は for + 期間", tag: "現在完了 for", priority: 1 },
+  { id: "EC1201-005", type: "correct", prompt: "We are closed. (高校の同級生について)", answer: "We were already close.", lesson: "EC1201", hint: "close は形容詞で「親しい」", note: "「閉まっている」の意味ではない", tag: "語彙・多義語", priority: 1 },
+  { id: "EC1201-006", type: "correct", prompt: "Yes, I've looked at the overlooked.", answer: "Yes, I've looked at the overview.", lesson: "EC1201", hint: "overview は名詞「概要」", note: "overlook（見落とす）と取り違えない", tag: "語彙", priority: 1 },
+  { id: "EC1201-007", type: "correct", prompt: "Send our email.", answer: "I've sent an email.", lesson: "EC1201", hint: "完了なら現在完了", note: "「送った」は sent", tag: "現在完了", priority: 2 },
+  { id: "EC1201-008", type: "correct", prompt: "Talks about everyone. (話せた内容について)", answer: "We were able to talk about almost anything.", lesson: "EC1201", hint: "able to + 動詞の原形", note: "talk は原形で使う", tag: "動詞の形", priority: 2 },
+  // Lesson EC1201: 穴埋め
+  { id: "EC1201-009", type: "blank", prompt: "No, I haven't ___ the report, but I've started working on it. (finish)", answer: "finished", lesson: "EC1201", hint: "過去分詞", note: "haven't の後は過去分詞", tag: "現在完了", priority: 2 },
+  { id: "EC1201-010", type: "blank", prompt: "Have you ___ the tasks yet? (review)", answer: "reviewed", lesson: "EC1201", hint: "過去分詞", note: "規則動詞は -ed", tag: "現在完了", priority: 2 },
+  { id: "EC1201-011", type: "blank", prompt: "I've ___ here for 5 years. (be)", answer: "been", lesson: "EC1201", hint: "be の過去分詞", note: "have been", tag: "現在完了 be動詞", priority: 1 },
+  { id: "EC1201-012", type: "blank", prompt: "We ___ already close, so it was easy to communicate. (be・過去)", answer: "were", lesson: "EC1201", hint: "主語 we の過去形", note: "過去の be動詞", tag: "過去形 be動詞", priority: 2 },
+  { id: "EC1201-013", type: "blank", prompt: "I've ___ an email to the client. (send)", answer: "sent", lesson: "EC1201", hint: "過去分詞", note: "send - sent - sent", tag: "現在完了", priority: 2 },
+  // Lesson EC1201: 和文英訳
+  { id: "EC1201-014", type: "trans", prompt: "まだ全員には会っていませんが、数人とは話しました。", answer: "No, I haven't met everyone, but I've talked to a few people.", lesson: "EC1201", hint: "「まだ〜していない」は haven't", note: "「数人」は a few people", tag: "現在完了・否定", priority: 1 },
+  { id: "EC1201-015", type: "trans", prompt: "この職場には2年います。", answer: "I've been here for 2 years.", lesson: "EC1201", hint: "継続は現在完了", note: "期間は for", tag: "現在完了", priority: 1 },
+  { id: "EC1201-016", type: "trans", prompt: "概要には目を通しました。面白そうですね。", answer: "I've looked at the overview. It looks interesting.", lesson: "EC1201", hint: "「目を通す」は look at", note: "「面白そう」は looks interesting", tag: "語彙", priority: 2 },
+  { id: "EC1201-017", type: "trans", prompt: "何かあれば、いつでも言ってください。", answer: "If you need help, just let me know.", lesson: "EC1201", hint: "let me know は「知らせる」", note: "相手を気遣う定型表現", tag: "定型表現", priority: 2 },
+  { id: "EC1201-018", type: "trans", prompt: "高校の同級生だった友人と一緒に仕事を始めたとき、良い経験でした。", answer: "I had a positive experience when I started my job with a friend who was my high school classmate.", lesson: "EC1201", hint: "「〜だった友人」は who was", note: "関係代名詞 who", tag: "関係代名詞", priority: 1 },
+  { id: "EC1201-019", type: "trans", prompt: "すでに親しかったので、一緒に話したり仕事をしたりするのが簡単でした。", answer: "We were already close, so it was easy for us to communicate and work together.", lesson: "EC1201", hint: "easy for us to ～", note: "「〜するのが簡単」", tag: "不定詞", priority: 1 },
+  { id: "EC1201-020", type: "trans", prompt: "新しいチームに入ったら、プロジェクトがうまくいっていなくても前向きな態度を示すようにしています。", answer: "When I join a new team, I try to show a positive attitude, even if the project is not going well.", lesson: "EC1201", hint: "try to ～", note: "「〜するようにする」", tag: "構文", priority: 1 },
+  { id: "EC1201-021", type: "trans", prompt: "問題を理解して、それを乗り越える方法を見つけることに集中しています。", answer: "I focus on understanding the problems and finding ways to overcome them.", lesson: "EC1201", hint: "focus on + 動名詞", note: "finding ways to ～", tag: "動名詞", priority: 1 },
+  { id: "EC1201-022", type: "trans", prompt: "ミーティングを予定しました。", answer: "I've scheduled a meeting.", lesson: "EC1201", hint: "完了なので現在完了", note: "「予定する」は schedule", tag: "語彙", priority: 3 },
+  { id: "EC1201-023", type: "trans", prompt: "まだ顧客を訪問していませんが、メールは送りました。", answer: "No, I haven't visited the new client, but I've sent an email.", lesson: "EC1201", hint: "visit の過去分詞は visited", note: "現在完了の否定と肯定", tag: "現在完了", priority: 2 },
+  { id: "EC1201-024", type: "trans", prompt: "まだ書類は完成させていませんが、メモは準備しました。", answer: "No, I haven't completed the documents, but I've prepared some notes.", lesson: "EC1201", hint: "prepare some notes", note: "現在完了", tag: "現在完了", priority: 2 },
+  { id: "EC1201-025", type: "trans", prompt: "まだタスクは見直していませんが、いくつかの部分は確認しました。", answer: "No, I haven't reviewed the tasks, but I've checked some parts.", lesson: "EC1201", hint: "check some parts", note: "現在完了", tag: "現在完了", priority: 2 },
+  { id: "EC1201-026", type: "trans", prompt: "「プレゼンがあるので、チームに周知する」(call for presentation の意味)", answer: "To announce an update to the team members, because someone is presenting.", lesson: "EC1201", hint: "句の意味を答える", note: "「プレゼンを告知する」", tag: "語彙・句動詞", priority: 1 },
+  // Lesson EC1201: カタカナ発音
+  { id: "EC1201-027", type: "kana", prompt: "project", answer: "[プ]ラジェクト", lesson: "EC1201", hint: "最初の音節に強勢", note: "PRO-ject。「ジェ」は短く、「クト」は弱めに", tag: "発音・強勢", priority: 1 },
+  { id: "EC1201-028", type: "kana", prompt: "overview", answer: "[オ]ウヴァヴュー", lesson: "EC1201", hint: "最初の音節に強勢", note: "OH-ver-view。「ヴュー」は下唇を軽く噛んで v の音", tag: "発音・語彙", priority: 1 },
+  { id: "EC1201-029", type: "kana", prompt: "overlook", answer: "オウヴァ[ル]ック", lesson: "EC1201", hint: "最後の音節に強勢", note: "oh-ver-LOOK。overview とは別の単語（見落とす）", tag: "発音・強勢", priority: 2 },
+  { id: "EC1201-030", type: "kana", prompt: "presentation", answer: "プレズン[テ]イシュン", lesson: "EC1201", hint: "TAY に強勢", note: "prez-en-TAY-shun。「ション」は shun", tag: "発音・強勢", priority: 2 },
+  { id: "EC1201-031", type: "kana", prompt: "meeting", answer: "[ミ]ーティング", lesson: "EC1201", hint: "最初の音節に強勢", note: "MEE-ting。「ティ」は tee より弱めに", tag: "発音・強勢", priority: 3 },
+  { id: "EC1201-032", type: "kana", prompt: "client", answer: "[クラ]イアント", lesson: "EC1201", hint: "「ai」はアイの音", note: "CLY-ent。「クライエント」とは言わない", tag: "発音", priority: 2 },
+  { id: "EC1201-033", type: "kana", prompt: "document", answer: "[ダ]キュメント", lesson: "EC1201", hint: "最初の音節に強勢", note: "DOK-yu-ment。米音の o は「ア」寄り", tag: "発音・強勢", priority: 2 },
+  { id: "EC1201-034", type: "kana", prompt: "experience", answer: "イクス[ピ]アリエンス", lesson: "EC1201", hint: "SPEER に強勢", note: "ik-SPEER-ee-ens。最初は弱く「イ」", tag: "発音・強勢", priority: 2 },
+  { id: "EC1201-035", type: "kana", prompt: "communicate", answer: "カ[ミュ]ーニケイト", lesson: "EC1201", hint: "2つ目の音節に強勢", note: "kuh-MYOO-nih-kayt。「ミュー」の音", tag: "発音・強勢", priority: 1 },
+  { id: "EC1201-036", type: "kana", prompt: "attitude", answer: "[ア]ティテュード", lesson: "EC1201", hint: "最初の音節に強勢", note: "AT-ih-tood。「チュ」は tyoo に近い", tag: "発音", priority: 2 },
+  { id: "EC1201-037", type: "kana", prompt: "overcome", answer: "オウヴァ[カ]ム", lesson: "EC1201", hint: "最後の音節に強勢", note: "oh-ver-KUM。「カム」は come と同じ音", tag: "発音・強勢", priority: 2 },
+  { id: "EC1201-038", type: "kana", prompt: "positive", answer: "[パ]ズィティヴ", lesson: "EC1201", hint: "最初の音節に強勢", note: "PAH-zuh-tiv。「ポ」は「パ」寄りの「ア」", tag: "発音", priority: 2 },
+  { id: "EC1201-039", type: "kana", prompt: "schedule", answer: "[ス]ケジュール", lesson: "EC1201", hint: "最初の音節に強勢（米音）", note: "SKEJ-ool。「シェ」ではなく「スケ」", tag: "発音", priority: 3 },
   // Lesson PC1105: 和文英訳
   { id: "PC1105-01", type: "trans", prompt: "すみません、今のお話は私宛てでしたか、それとも娘宛てでしたか？", answer: "Sorry, was that for me or for my daughter?", lesson: "PC1105", hint: "was that for ~ or ~", note: "誰宛てか分からないときの安全弁", tag: "聞き返し", priority: 1 },
   { id: "PC1105-02", type: "trans", prompt: "つまり、次回ワークブックの12ページをやってくればいいんですね？", answer: "So, you mean we should review page 12 for next time?", lesson: "PC1105", hint: "So, you mean we should ~?", note: "結論だけオウム返し", tag: "確認", priority: 1 },
@@ -3321,7 +3364,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3329,7 +3372,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "121";   // 診断表示用
+const APP_VER = "122";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
