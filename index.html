@@ -2355,6 +2355,36 @@ const QUESTIONS = [
   { id: "V1-48", type: "kana", prompt: "restaurant", answer: "[レ]ストラント", lesson: "V1", hint: "r で始める", note: "「lesser」と聞こえた", tag: "Part E Retell", priority: 1 },
   { id: "V1-49", type: "kana", prompt: "convenient", answer: "コン[ヴィ]ーニエント", lesson: "V1", hint: "con-VEE-nient", note: "即答用の最重要語。v をはっきり", tag: "Part F Opinion", priority: 2 },
   { id: "V1-50", type: "kana", prompt: "compare prices", answer: "コン[ペ]ア [プラ]イスィズ", lesson: "V1", hint: "com-PARE", note: "prices は r、語尾 -iz", tag: "Part F Opinion", priority: 2 },
+  // Lesson V2: カタカナ発音
+  { id: "V2-01", type: "kana", prompt: "check out", answer: "チェッ[カ]ウト", lesson: "V2", hint: "k と次の母音 a をつなぐ", note: "check‿out。1語のように読む", tag: "連結", priority: 1 },
+  { id: "V2-02", type: "kana", prompt: "an hour", answer: "ア[ナ]ウアー", lesson: "V2", hint: "hour の h は発音しない", note: "an‿hour。n の後に母音をつなげる", tag: "連結", priority: 2 },
+  { id: "V2-03", type: "kana", prompt: "need to go", answer: "[ニ]ードゥ タ [ゴ]ウ", lesson: "V2", hint: "to は弱く短い「ア」", note: "機能語は弱形で軽く滑り込ませる", tag: "弱形", priority: 1 },
+  { id: "V2-04", type: "kana", prompt: "cup of coffee", answer: "[カ]ッパ [コ]ーヒー", lesson: "V2", hint: "of は弱く「ア」", note: "cup の p は息を止める", tag: "弱形", priority: 2 },
+  { id: "V2-05", type: "kana", prompt: "next week", answer: "[ネ]クス [ウィ]ーク", lesson: "V2", hint: "next の t に母音を入れない", note: "口の形を作って息を止めるだけ", tag: "破裂音", priority: 1 },
+  { id: "V2-06", type: "kana", prompt: "help me", answer: "[ヘ]ル ミー", lesson: "V2", hint: "語尾の p は母音を入れない", note: "hel(p) me。p は息を止めて次の語へ移る", tag: "破裂音", priority: 2 },
+  // Lesson V2: 発音・聞き取り
+  { id: "V2-07", type: "qa", prompt: "Where is the station? の文末は、↗と↘のどちらですか？", answer: "↘（下げる）", lesson: "V2", hint: "Wh疑問文", note: "Yes/No疑問文は↗、Wh疑問文は↘（語尾を上げすぎない）", tag: "イントネーション", priority: 1 },
+  // Lesson V2: カタカナ発音
+  { id: "V2-08", type: "kana", prompt: "Please hand it over", answer: "プリーズ ハンディッ[トー]ヴァー", lesson: "V2", hint: "hand‿it‿over を一息で", note: "3語を切らずにつなげる", tag: "連結", priority: 2 },
+  // Lesson V2: 和文英訳
+  { id: "V2-09", type: "trans", prompt: "並べ替え：to the meeting / was delayed / the flight", answer: "The flight to the meeting was delayed.", lesson: "V2", hint: "主語は the flight", note: "主語を修飾する前置詞句は主語の直後", tag: "語順", priority: 1 },
+  { id: "V2-10", type: "trans", prompt: "並べ替え：the broken printer / promised to fix / the technician", answer: "The technician promised to fix the broken printer.", lesson: "V2", hint: "promised to + 動詞原形", note: "人を主語にする", tag: "語順", priority: 1 },
+  { id: "V2-11", type: "trans", prompt: "並べ替え：in the conference room / left her laptop / Sarah", answer: "Sarah left her laptop in the conference room.", lesson: "V2", hint: "S＋V＋Oを先に完成させる", note: "場所は最後に置く", tag: "語順", priority: 2 },
+  { id: "V2-12", type: "trans", prompt: "並べ替え：whether the store / do you know / is open today", answer: "Do you know whether the store is open today?", lesson: "V2", hint: "whether の後は平叙文の語順", note: "疑問文の語順にしない", tag: "語順", priority: 1 },
+  { id: "V2-13", type: "trans", prompt: "並べ替え：for helping us / we thanked / the local guide", answer: "We thanked the local guide for helping us.", lesson: "V2", hint: "thank 人 for ~ing", note: "定型構文", tag: "定型", priority: 1 },
+  { id: "V2-14", type: "trans", prompt: "全社員は、出張経費精算書を金曜午後までに提出しなければならない。", answer: "All employees must submit their travel expense reports by Friday afternoon.", lesson: "V2", hint: "誰が／何を／いつまでに の3塊", note: "11語を3つの塊で覚える", tag: "チャンク", priority: 2 },
+  { id: "V2-15", type: "trans", prompt: "大雨のため、屋外イベントは次の日曜日まで延期された。", answer: "Because of heavy rain, the outdoor event was postponed until next Sunday.", lesson: "V2", hint: "受動態と前置詞を落とさない", note: "Because of / until", tag: "チャンク", priority: 2 },
+  { id: "V2-16", type: "trans", prompt: "このホテルから中央駅まで行くのにどのくらい時間がかかりますか。", answer: "How long does it take to get to the central station from this hotel?", lesson: "V2", hint: "How long does it take は定型", note: "1単位で反射的に出す", tag: "チャンク", priority: 2 },
+  // Lesson V2: 穴埋め
+  { id: "V2-17", type: "blank", prompt: "Because of heavy rain, the outdoor event was ____ until next Sunday.", answer: "postponed", lesson: "V2", hint: "「延期された」（受動態）", note: "過去分詞", tag: "受動態", priority: 2 },
+  { id: "V2-18", type: "blank", prompt: "How long does it ____ to get to the central station from this hotel?", answer: "take", lesson: "V2", hint: "does の後は動詞原形", note: "定型表現", tag: "定型", priority: 2 },
+  { id: "V2-19", type: "blank", prompt: "The package that you ordered yesterday will ____ at your office tomorrow morning.", answer: "arrive", lesson: "V2", hint: "will の後は動詞原形", note: "助動詞＋原形", tag: "動詞", priority: 2 },
+  { id: "V2-20", type: "blank", prompt: "Please ____ it over when the manager gets back.", answer: "hand", lesson: "V2", hint: "「渡す」（句動詞 hand over）", note: "目的語 it は hand と over の間", tag: "句動詞", priority: 2 },
+  // Lesson V2: 誤文訂正
+  { id: "V2-21", type: "correct", prompt: "The flight was delayed to the meeting.", answer: "The flight to the meeting was delayed.", lesson: "V2", hint: "前置詞句の位置", note: "主語を修飾する句は主語の直後", tag: "語順", priority: 1 },
+  { id: "V2-22", type: "correct", prompt: "Do you know whether does the store open today?", answer: "Do you know whether the store is open today?", lesson: "V2", hint: "whether 以下は平叙文", note: "疑問文の語順にしない", tag: "語順", priority: 1 },
+  { id: "V2-23", type: "correct", prompt: "We thanked the local guide to helping us.", answer: "We thanked the local guide for helping us.", lesson: "V2", hint: "to → for", note: "thank 人 for ~ing", tag: "定型", priority: 1 },
+  { id: "V2-24", type: "correct", prompt: "The package that you ordered yesterday will arrives at your office tomorrow morning.", answer: "The package that you ordered yesterday will arrive at your office tomorrow morning.", lesson: "V2", hint: "助動詞の後は原形", note: "will arrive", tag: "動詞", priority: 2 },
   // Lesson E10: 誤文訂正
   { id: "E10-01", type: "correct", prompt: "Is my video is freezing?", answer: "Is my video freezing?", lesson: "E10", hint: "be動詞は1つだけ", note: "疑問文ではisを前に出すだけ", tag: "あいさつ", priority: 1 },
   { id: "E10-02", type: "correct", prompt: "I'm tired a little.", answer: "I'm a little tired.", lesson: "E10", hint: "a littleの位置", note: "a littleは形容詞の前", tag: "あいさつ", priority: 1 },
@@ -3410,7 +3440,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3418,7 +3448,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "123";   // 診断表示用
+const APP_VER = "124";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
