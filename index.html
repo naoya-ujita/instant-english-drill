@@ -470,6 +470,9 @@
   .speak:hover { color: var(--ink); border-color: var(--ink-3); }
   .speak:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .speak[hidden] { display: none; }
+  /* 答えの重要部分と、音のつながり記号 */
+  b.key { color: var(--shu-deep); font-weight: 700; }
+  .lk { color: var(--k, var(--shu)); font-weight: 700; margin: 0 -.12em; position: relative; top: .12em; }
   .speak .ic-speak { display: inline-flex; }
   .speak .ic-pause, .speak .ic-play { display: none; }
   .speak.playing .ic-speak, .speak.paused .ic-speak { display: none; }
@@ -3448,7 +3451,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "124";   // 診断表示用
+const APP_VER = "125";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
@@ -3463,15 +3466,15 @@ const stripGloss = (t) => {
 };
 const KINDS = {
   compose: { mark: "英", answerLabel: "Answer", color: "#c9412f", sheet: "英文を見る",
-             prompt: (s) => s.ja, answer: (s) => esc(s.en), note: () => "", speak: (s) => s.en.replace(/\s*(-ing\s*)?~/g, "") },   // 「~」は読まない
+             prompt: (s) => s.ja, answer: (s) => enHTML(s.en, unitRanges(s)), note: () => "", speak: (s) => s.en.replace(/\s*(-ing\s*)?~/g, "") },   // 「~」は読まない
   trans:   { mark: "英", answerLabel: "Answer", color: "#c9412f", sheet: "英文を見る",
-             prompt: (s) => s.prompt, answer: (s) => esc(s.answer), note: tagNote, speak: (s) => stripGloss(s.answer).replace(/\s*[~～]/g, "").replace(/\s+-ing\b/g, "") },   // 「~」「-ing」は読まない
+             prompt: (s) => s.prompt, answer: (s) => enHTML(s.answer, hintRanges(s.hint, s.answer)), note: tagNote, speak: (s) => stripGloss(s.answer).replace(/\s*[~～]/g, "").replace(/\s+-ing\b/g, "") },   // 「~」「-ing」は読まない
   pron:    { mark: "カナ", answerLabel: "カタカナ（● は強く）", color: "#2b64c8", sheet: "読み方を見る",
              prompt: (s) => s.en, answer: (s) => kanaHTML(s.kana), note: (s) => s.note || "", speak: (s) => s.en, speakBefore: true },
   correct: { mark: "誤", answerLabel: "正しい形", color: "#d0641c", sheet: "正しい形を見る",
-             prompt: (s) => s.prompt, answer: (s) => esc(s.answer), note: tagNote, speak: (s) => stripGloss(s.answer) },
+             prompt: (s) => s.prompt, answer: (s) => enHTML(s.answer, diffRanges(s.prompt, s.answer)), note: tagNote, speak: (s) => stripGloss(s.answer) },
   blank:   { mark: "穴", answerLabel: "空所", color: "#5b6ee1", sheet: "答えを見る",
-             prompt: (s) => s.prompt, answer: (s) => esc(s.answer), note: tagNote,
+             prompt: (s) => s.prompt, promptHTML: (s) => enHTML(s.prompt, []), answer: (s) => esc(s.answer), note: tagNote,
              speak: (s) => { const a = s.answer.split(/\s*\/\s*/); let i = 0;
                              const gap = a.length === 1 ? /(?:\(\s*\)|_{2,})(?:\s+(?:\(\s*\)|_{2,}))*/g   // 答えが1つなら「___ ___ ___」をまとめて1語句に
                                                         : /\(\s*\)|_{2,}/g;
@@ -3479,9 +3482,9 @@ const KINDS = {
   qa:      { mark: "Q", answerLabel: "答え", color: "#1f8a8a", sheet: "答えを見る",
              prompt: (s) => s.prompt, answer: (s) => esc(s.answer), note: tagNote, speak: null },
   kana:    { mark: "カナ", answerLabel: "カタカナ", color: "#2b64c8", sheet: "読み方を見る",
-             prompt: (s) => s.prompt, answer: (s) => kanaHTML(s.answer), note: tagNote, speak: (s) => s.prompt.replace(/\s*\/\s*/g, ", ").replace(/\b(\d+)\s*mg\b/gi, "$1 milligrams"), speakBefore: true },
+             prompt: (s) => s.prompt, promptHTML: (s) => enHTML(s.prompt, []), answer: (s) => kanaHTML(s.answer), note: tagNote, speak: (s) => s.prompt.replace(/\s*\/\s*/g, ", ").replace(/\b(\d+)\s*mg\b/gi, "$1 milligrams"), speakBefore: true },
   transform: { mark: "変", answerLabel: "変形後", color: "#7b4fb8", sheet: "変形後の文を見る",
-             prompt: (s) => s.prompt, answer: (s) => esc(s.answer), note: tagNote, speak: (s) => s.answer,
+             prompt: (s) => s.prompt, answer: (s) => enHTML(s.answer, diffRanges(s.prompt.split(/\s*⇒\s*/)[0], s.answer)), note: tagNote, speak: (s) => s.answer,
              // 「元の文 ⇒ ヒント語」を2行に分けて、ヒント語を強調する
              promptHTML: (s) => { const [base, cue] = s.prompt.split(/\s*⇒\s*/); return esc(base) + (cue ? `<span class="cue">⇒ ${esc(cue)}</span>` : ""); } },
 };
@@ -4076,6 +4079,126 @@ function restore() {
   startRound();
 }
 
+/* ---- 英文の表示: 重要な部分を色付けし、音がつながるところに「‿」を入れる ----
+   重要な部分は、英訳はヒントの英語、訂正・変形は元の文から変わった語、英作文は単元の文法ポイント */
+const KEY_STOP = new Set("a an the to of in on at for is are am was were be i you it and or but so do does did he she we they my your his her our their me him us them this that with".split(" "));
+const IRREG = { see: "saw|seen|sees|seeing", hear: "heard|hears|hearing", feel: "felt|feels|feeling", get: "got|gotten|gets|getting",
+  make: "made|makes|making", take: "took|taken|takes|taking", go: "went|gone|goes|going", buy: "bought|buys|buying",
+  think: "thought|thinks|thinking", tell: "told|tells|telling", say: "said|says|saying", find: "found|finds|finding",
+  give: "gave|given|gives|giving", leave: "left|leaves|leaving", come: "came|comes|coming", know: "knew|known|knows|knowing",
+  write: "wrote|written|writes|writing", speak: "spoke|spoken|speaks|speaking", have: "had|has|having", do: "did|done|does|doing",
+  send: "sent|sends|sending", spend: "spent|spends|spending", keep: "kept|keeps|keeping", meet: "met|meets|meeting",
+  pay: "paid|pays|paying", lose: "lost|loses|losing", catch: "caught|catches|catching", bring: "brought|brings|bringing",
+  teach: "taught|teaches|teaching", fall: "fell|fallen|falls|falling", break: "broke|broken|breaks|breaking" };
+function wordPat(w) {
+  const lw = w.toLowerCase();
+  if (lw === "zzing") return "[a-z]+ing";
+  if (IRREG[lw]) return "(?:" + lw + "|" + IRREG[lw] + ")";
+  if (/[^aeiou]y$/.test(lw) && lw.length >= 3) return lw.slice(0, -1) + "(?:y|ies|ied|ying)";   // try → tried
+  const e = lw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (lw.length >= 5) return e.replace(/e$/, "") + "[a-z']*";
+  return e + "(?:s|es|ed|d|ing)?";
+}
+function hintRanges(hint, text) {
+  if (!hint || !text) return [];
+  const t = String(hint).replace(/[~～]\s*-?ing\b/g, " zzing ").replace(/(^|\s)-ing\b/g, " zzing ");
+  const runs = [];
+  for (const seg of t.split(/[^A-Za-z' ]+/)) {
+    let run = [];
+    const toks = seg.trim().split(/\s+/).filter(Boolean);
+    toks.forEach((w, k) => {
+      const ph = (/^[A-Z]$/.test(w) && w !== "I") || (/^(do|doing)$/.test(w) && toks[k - 1] === "to");
+      if (ph) { if (run.length) runs.push(run); run = []; return; }
+      run.push(w);
+      if (w === "zzing") { runs.push(run); run = []; }
+    });
+    if (run.length) runs.push(run);
+  }
+  const out = [];
+  for (let run of runs) {
+    if (run[0] === "zzing") continue;
+    if (run.every(w => KEY_STOP.has(w.toLowerCase()) || w === "zzing")) continue;
+    if (run.length === 1 && run[0].length < 3) continue;
+    for (let tries = 0; tries < 2 && run.length; tries++) {
+      const re = new RegExp("\\b" + run.map(wordPat).join("\\s+") + "\\b", "gi");
+      let m, hit = false;
+      while ((m = re.exec(text))) { out.push([m.index, m.index + m[0].length]); hit = true; if (!m[0].length) re.lastIndex++; }
+      if (hit || !/^(be|get)$/i.test(run[0]) || run.length < 2) break;
+      run = run.slice(1);                                     // 「be good at」→「good at」で探し直す
+    }
+  }
+  return out;
+}
+function diffRanges(wrong, right) {
+  const tok = (x) => [...String(x).matchAll(/[A-Za-z0-9']+/g)].map(m => ({ w: m[0].toLowerCase(), i: m.index, e: m.index + m[0].length }));
+  const A = tok(String(wrong).replace(/[（(][^）)]*[）)]/g, " ")), B = tok(right);
+  const n = A.length, m = B.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = A[i].w === B[j].w ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const keep = new Set();
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (A[i].w === B[j].w) { keep.add(j); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  if (keep.size === 0) return [];                             // まったく別の文なら色付けしない
+  return B.filter((_, j) => !keep.has(j)).map(x => [x.i, x.e]);
+}
+const UNIT_KEYS = {
+  will: /\b(?:will|won't|\w+'ll)\b/gi, willq: /\b(?:will|won't|\w+'ll)\b/gi, gonna: /\b(?:gonna|going to)\b/gi,
+  perfect: /\b(?:have|has|had|haven't|hasn't|\w+'ve)\b(?:\s+(?:not|never|ever|already|just|you|he|she|it|they|we|I))*\s+\w+/gi,
+  perfectq: /\b(?:have|has|haven't|hasn't)\b(?:\s+(?:not|never|ever|already|just|you|he|she|it|they|we|I))*\s+\w+/gi,
+  can: /\b(?:can|could|can't|cannot|couldn't)\b/gi, ableto: /\bable to\b/gi, must: /\bmust(?:n't)?\b/gi,
+  haveto: /\b(?:have|has|had)\s+to\b/gi, there: /^there\s+(?:is|are|was|were|will be|has been|have been)\b/gi,
+  inf3: /\bto\s+(?!the\b|a\b|an\b|my\b|your\b|his\b|her\b|our\b|their\b|me\b|him\b|us\b|them\b|this\b|that\b)[a-z]+/gi,
+  inf4: /\bto\s+(?!the\b|a\b|an\b|my\b|your\b|his\b|her\b|our\b|their\b|me\b|him\b|us\b|them\b|this\b|that\b)[a-z]+/gi,
+  inf5: /\b(?:too|enough|it)\b|\bto\s+(?!the\b|a\b|an\b|my\b|your\b|his\b|her\b|our\b|their\b|me\b|him\b|us\b|them\b)[a-z]+/gi,
+  relpro: /\b(?:who|whom|whose|which|that)\b/gi, reladv: /\b(?:where|when|why|how)\b/gi,
+  indirectq: /(?!^)\b(?:what|who|where|when|why|how|whether|if)\b/gi,
+  partic: /^[A-Za-z]+(?:ing|ed|en)\b|\b(?!(?:thing|nothing|something|anything|everything|morning|evening|during|bring|king|ring|sing|spring|string|wing|being)\b)[a-z]{2,}ing\b/gi,
+};
+function unitRanges(s) {
+  const re = UNIT_KEYS[s.unit];
+  if (!re) return [];
+  const out = []; let m; re.lastIndex = 0;
+  while ((m = re.exec(s.en))) { out.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; }
+  return out;
+}
+/* 音のつながり: 子音で終わる語の次が母音で始まる語なら「‿」（check‿out、make‿it、an‿hour） */
+function endsConsonant(w) {
+  const lw = w.toLowerCase();
+  if (/gh$/.test(lw)) return /^(enough|laugh|tough|rough|cough)$/.test(lw);
+  if (/[bcdfgjklmnpqrstvxz]$/.test(lw)) return true;
+  return /[^aeiou]e$/.test(lw) && lw.length > 2 && !/^(the|be|he|she|we|me|maybe)$/.test(lw);   // 語末の e が読まれない語（make, like）
+}
+function startsVowel(w) {
+  const lw = w.toLowerCase();
+  if (/^(hour|honest|honor|honour|heir)/.test(lw)) return true;
+  if (/^(one|once|use|used|usual|university|unit|unique|euro|eu)/.test(lw)) return false;
+  return /^[aeiou]/.test(lw);
+}
+function enHTML(text, ranges) {
+  text = String(text ?? "");
+  const starts = new Map(), ends = new Set();
+  const rs = (ranges || []).filter(r => r[1] > r[0]).sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const r of rs) { const last = merged[merged.length - 1]; if (last && r[0] <= last[1] + 1 && /^\s?$/.test(text.slice(last[1], r[0]))) last[1] = Math.max(last[1], r[1]); else if (!last || r[0] >= last[1]) merged.push([...r]); }
+  for (const [a, b] of merged) { starts.set(a, true); ends.add(b); }
+  const links = new Set();
+  const words = [...text.matchAll(/[A-Za-z']+/g)];
+  for (let k = 0; k + 1 < words.length; k++) {
+    const a = words[k], b = words[k + 1], e1 = a.index + a[0].length;
+    if (b.index === e1 + 1 && text[e1] === " " && endsConsonant(a[0]) && startsVowel(b[0])) links.add(e1);
+  }
+  let out = "";
+  for (let i = 0; i <= text.length; i++) {
+    if (ends.has(i)) out += "</b>";
+    if (i === text.length) break;
+    if (starts.has(i)) out += '<b class="key">';
+    out += links.has(i) ? '<span class="lk" aria-hidden="true">‿</span>' : esc(text[i]);
+  }
+  return out;
+}
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 /* "コン[フュー]ズ" → 強勢部分を <span class="acc"> で囲む */
 function kanaHTML(kana) {
