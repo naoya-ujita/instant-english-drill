@@ -639,6 +639,7 @@
   <div class="toggle-row">
     <label><input type="checkbox" id="autoReveal"> 意味をすぐ表示</label>
     <label><input type="checkbox" id="autoSpeak"> 意味表示で自動発音</label>
+    <label><input type="checkbox" id="speakMeaning"> 答えの表示で、英語のあとに日本語の意味も読み上げ</label>
     <label><input type="checkbox" id="autoTimeout"> 1秒たったら自動で意味表示</label>
     <label><input type="checkbox" id="earphone"> イヤホンのボタンで操作（1回押し：覚えた ／ 2回：次へ ／ 3回：前へ）</label>
     <div class="range-note" id="earphoneNote" hidden>オンの間はこのアプリが「再生中」扱いになり、音楽やポッドキャストは止まります。</div>
@@ -5846,6 +5847,7 @@
   const barEl = document.getElementById("bar");
   const autoRevealEl = document.getElementById("autoReveal");
   const autoSpeakEl = document.getElementById("autoSpeak");
+  const speakMeaningEl = document.getElementById("speakMeaning");
   const autoTimeoutEl = document.getElementById("autoTimeout");
   const earphoneEl = document.getElementById("earphone");
   const earphoneNote = document.getElementById("earphoneNote");
@@ -5937,6 +5939,8 @@
   let deckId = loadJSON("vh-deck", "4");
   let autoReveal = loadJSON("vh-auto-reveal", false);
   let autoSpeak = loadJSON("vh-auto-speak", true);
+  // on reveal, read the Japanese meaning right after the English word
+  let speakMeaning = loadJSON("vh-speak-meaning", true);
   // reveal the meaning by itself when the one-second gauge runs out
   let autoTimeout = loadJSON("vh-auto-timeout", true);
   // earphone / remote buttons drive the cards (device-local setting)
@@ -6359,7 +6363,7 @@
     }
     // every deck pronounces the word again as its meaning comes up (in a
     // listening deck that is the second hearing, now with the spelling)
-    if (autoSpeak && userInteracted) speak();
+    if (autoSpeak && userInteracted) speak(speakMeaning);
     const target = posLabel(item.p).split(" ")[1] + "：" + item.m;
     meaningEl.className = "meaning revealed";
     hintEl.textContent = "↑次へ · ↓前へ · 2回タップで覚えた";
@@ -6439,6 +6443,7 @@
     // Lv.3 is studied by ear: the word is spoken the instant the card changes;
     // the gauge then waits for the voice (speak() starts it when done)
     revealed = false;
+    if (speechOK && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
     let waitingForVoice = false;
     if (speaksOnShow() && autoSpeak && userInteracted && speechOK) { speak(); waitingForVoice = listening; }
     wordMasked = listening;
@@ -6628,6 +6633,22 @@
   const speechOK = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
   let voice = null;
   // prefer the higher-quality (louder, clearer) system voices when installed
+  let jaVoice = null;
+  function pickJaVoice() {
+    if (!speechOK) return;
+    const ja = window.speechSynthesis.getVoices().filter((v) => v.lang && v.lang.replace("_", "-").indexOf("ja") === 0);
+    jaVoice = ja.find((v) => /enhanced|premium|natural|neural/i.test(v.name)) ||
+      ja.find((v) => /kyoko|otoya|o-ren|hattori/i.test(v.name)) || ja[0] || null;
+  }
+  // the meaning as it should be read aloud: no 〜 placeholders or notes
+  function spokenMeaning(item) {
+    return (item.m || "")
+      .replace(/[〜～~]/g, "")
+      .replace(/\*.*$/, "")
+      .replace(/[／\/]/g, "、")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
   function pickVoice() {
     if (!speechOK) return;
     const voices = window.speechSynthesis.getVoices();
@@ -6640,7 +6661,7 @@
       en[0] || enAny.find((v) => quality.test(v.name)) || enAny[0] || null;
   }
   if (speechOK && typeof window.speechSynthesis.addEventListener === "function") {
-    window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
+    window.speechSynthesis.addEventListener("voiceschanged", () => { pickVoice(); pickJaVoice(); });
   }
 
   // iOS routes speech through the quiet ringer channel until the page has
@@ -6740,11 +6761,12 @@
   const MASK = "● ● ● ●";
   let wordMasked = false;
 
-  function speak() {
+  function speak(withMeaning) {
     const item = current();
     if (!speechOK || !item) return;
     unlockAudio();
     if (!voice) pickVoice();
+    if (!jaVoice) pickJaVoice();
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
     const u = new window.SpeechSynthesisUtterance(spokenForm(item));
     u.lang = "en-US";
@@ -6763,6 +6785,17 @@
       gaugeAfterSpeech = setTimeout(begin, 2500);
     }
     window.speechSynthesis.speak(u);
+    // the Japanese meaning is queued behind the word, in a Japanese voice
+    const ja = withMeaning === true ? spokenMeaning(item) : "";
+    if (ja) {
+      const uj = new window.SpeechSynthesisUtterance(ja);
+      uj.lang = "ja-JP";
+      if (jaVoice) uj.voice = jaVoice;
+      uj.volume = 1;
+      uj.rate = 1;
+      uj.pitch = 1;
+      window.speechSynthesis.speak(uj);
+    }
   }
 
   // 覚えた = one correct answer; LEARN_STREAK correct answers in a row master
@@ -6925,7 +6958,7 @@
   askBtn.addEventListener("touchend", (e) => { e.stopPropagation(); }, { passive: true });
   speakBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    speak();
+    speak(revealed && speakMeaning);
   });
   nextBtn.addEventListener("click", next);
   learnedBtn.addEventListener("click", toggleLearned);
@@ -6979,6 +7012,10 @@
   autoSpeakEl.addEventListener("change", () => {
     autoSpeak = autoSpeakEl.checked;
     saveJSON("vh-auto-speak", autoSpeak);
+  });
+  speakMeaningEl.addEventListener("change", () => {
+    speakMeaning = speakMeaningEl.checked;
+    saveJSON("vh-speak-meaning", speakMeaning);
   });
   autoTimeoutEl.addEventListener("change", () => {
     autoTimeout = autoTimeoutEl.checked;
@@ -7294,6 +7331,7 @@
   if (!levelById(lastLevelId)) lastLevelId = "4";
   autoRevealEl.checked = !!autoReveal;
   autoSpeakEl.checked = !!autoSpeak;
+  speakMeaningEl.checked = !!speakMeaning;
   autoTimeoutEl.checked = !!autoTimeout;
   earphoneEl.checked = !!earphone && mediaOK;
   earphoneNote.hidden = !earphone;
