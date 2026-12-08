@@ -3328,6 +3328,81 @@ const QUESTIONS = [
   { id: "EC1201B-34", type: "kana", prompt: "adhere", answer: "アド[ヒ]ア", lesson: "EC1201B", hint: "強勢は後ろ（hear）", note: "/ədˈhɪər/。「アドヒアー」と伸ばす", tag: "リスニング", priority: 2 },
   { id: "EC1201B-35", type: "kana", prompt: "restricted", answer: "リス[トリ]クティッド", lesson: "EC1201B", hint: "強勢は -strict-", note: "/rɪˈstrɪktɪd/。語末 -ed は「ド」", tag: "リスニング", priority: 2 },
   { id: "EC1201B-36", type: "kana", prompt: "ensure", answer: "イン[シュ]ア", lesson: "EC1201B", hint: "冒頭 en は「イン」", note: "/ɪnˈʃʊər/。「エ」と読まない", tag: "シャドーイング", priority: 2 },
+  // Lesson EC1208: 和文英訳
+  { id: "EC1208-01", type: "trans", prompt: "「永続的な・常設の」を英語で言うと？", answer: "permanent", lesson: "EC1208", hint: "パーマネント", note: "最初の PER を強く", tag: "単語", priority: 1 },
+  { id: "EC1208-02", type: "trans", prompt: "「相互の・双方向の」を英語で言うと？", answer: "interactive", lesson: "EC1208", hint: "インタラクティブ", note: "強勢は -AC-", tag: "単語", priority: 1 },
+  { id: "EC1208-03", type: "trans", prompt: "「新進の・現れつつある」を英語で言うと？", answer: "emerging", lesson: "EC1208", hint: "エマージング", note: "「信仰の」と答えていた", tag: "単語", priority: 1 },
+  { id: "EC1208-04", type: "trans", prompt: "「育成する・助長する」を英語で言うと？", answer: "foster", lesson: "EC1208", hint: "フォスター", note: "「養育する」とも訳せる", tag: "単語", priority: 1 },
+  { id: "EC1208-05", type: "trans", prompt: "「指針・道しるべ」を英語で言うと？", answer: "beacon", lesson: "EC1208", hint: "ビーコン", note: "「灯台」の意味もある", tag: "単語", priority: 1 },
+  { id: "EC1208-06", type: "trans", prompt: "「賛辞・献辞」を英語で言うと？", answer: "tribute", lesson: "EC1208", hint: "トリビュート", note: "designed as a tribute to ～", tag: "単語", priority: 2 },
+  { id: "EC1208-07", type: "trans", prompt: "「促進する・押し上げる」を英語で言うと？", answer: "boost", lesson: "EC1208", hint: "ブースト", note: "boosting the local economy", tag: "単語", priority: 2 },
+  { id: "EC1208-08", type: "trans", prompt: "「整った・準備ができた」を英語で言うと？", answer: "in place", lesson: "EC1208", hint: "インプレイス", note: "Plans are in place.", tag: "単語", priority: 2 },
+  { id: "EC1208-09", type: "trans", prompt: "「使い果たす・疲れ果てさせる」を英語で言うと？", answer: "exhaust", lesson: "EC1208", hint: "エクゾースト", note: "「存在する」は誤答（exist と混同）", tag: "単語", priority: 1 },
+  { id: "EC1208-10", type: "trans", prompt: "「褒め言葉」を英語で言うと？", answer: "compliment", lesson: "EC1208", hint: "コンプリメント", note: "complement（補完）と同音", tag: "単語", priority: 2 },
+  { id: "EC1208-11", type: "trans", prompt: "「処方箋」を英語で言うと？", answer: "prescription", lesson: "EC1208", hint: "プレスクリプション", note: "授業でも確認済み", tag: "単語", priority: 2 },
+  { id: "EC1208-12", type: "trans", prompt: "「過剰な・余分な」を英語で言うと？", answer: "excess", lesson: "EC1208", hint: "エクセス", note: "過剰な、余分な", tag: "単語", priority: 2 },
+  { id: "EC1208-13", type: "trans", prompt: "「客観的な」を英語で言うと？", answer: "objective", lesson: "EC1208", hint: "オブジェクティブ", note: "名詞では「目的」", tag: "単語", priority: 2 },
+  { id: "EC1208-14", type: "trans", prompt: "「移行する・変換する」を英語で言うと？", answer: "convert", lesson: "EC1208", hint: "コンバート", note: "convert A into B", tag: "単語", priority: 2 },
+  { id: "EC1208-15", type: "trans", prompt: "「通訳する・解釈する」を英語で言うと？", answer: "interpret", lesson: "EC1208", hint: "インタープリット", note: "強勢は -TER-", tag: "単語", priority: 2 },
+  { id: "EC1208-16", type: "trans", prompt: "「（法律・規則が）有効になる」を英語で言うと？", answer: "take effect", lesson: "EC1208", hint: "テイクエフェクト", note: "The new rules take effect next month.", tag: "単語", priority: 2 },
+  { id: "EC1208-17", type: "trans", prompt: "「構成要素」を英語で言うと？", answer: "component", lesson: "EC1208", hint: "コンポーネント", note: "強勢は -PO-", tag: "単語", priority: 2 },
+  { id: "EC1208-18", type: "trans", prompt: "「非常に大きい・素晴らしい」を英語で言うと？", answer: "tremendous", lesson: "EC1208", hint: "トレメンダス", note: "書き起こしからの推定。「恐ろしい」は terrible", tag: "単語", priority: 2 },
+  { id: "EC1208-19", type: "trans", prompt: "今秋開館予定の", answer: "Set to open this fall", lesson: "EC1208", hint: "定型表現", note: "冒頭の決まり文句", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-20", type: "trans", prompt: "地域の文化的景観に重要な加わりとなる", answer: "marks a significant addition to our local cultural landscape", lesson: "EC1208", hint: "mark an addition to", note: "addition＝加わるもの", tag: "長文（文化センター）", priority: 2 },
+  { id: "EC1208-21", type: "trans", prompt: "伝説的な音楽家への賛辞として設計された", answer: "designed as a tribute to the legendary musician", lesson: "EC1208", hint: "as a tribute to", note: "tribute＝賛辞", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-22", type: "trans", prompt: "芸術を通じて祝い、刺激を与えることを目指す", answer: "aims to celebrate and inspire through the arts", lesson: "EC1208", hint: "aim to ～", note: "through the arts＝芸術を通じて", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-23", type: "trans", prompt: "市の中心部近くに位置する", answer: "Located near the heart of Greenwood City", lesson: "EC1208", hint: "Located near", note: "the heart of ～＝～の中心部", tag: "長文（文化センター）", priority: 1 },
+  // Lesson EC1208: 穴埋め
+  { id: "EC1208-24", type: "blank", prompt: "The center will feature a ___ exhibition.", answer: "permanent", lesson: "EC1208", hint: "「常設の」", note: "permanent exhibition＝常設展", tag: "長文（文化センター）", priority: 2 },
+  { id: "EC1208-25", type: "blank", prompt: "Interactive installations will allow visitors to explore her creative ___.", answer: "process", lesson: "EC1208", hint: "「過程」", note: "creative process＝創作の過程", tag: "長文（文化センター）", priority: 2 },
+  // Lesson EC1208: 和文英訳
+  { id: "EC1208-26", type: "trans", prompt: "特別設計の音響ホールでライブ演奏を開催する", answer: "a specially designed acoustic hall will host live performances", lesson: "EC1208", hint: "host＝開催する", note: "hall（ホール）と hole（穴）を区別", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-27", type: "trans", prompt: "地元と新進のアーティストを支援する", answer: "promoting local and emerging artists", lesson: "EC1208", hint: "promote / emerging", note: "emerging＝新進の", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-28", type: "trans", prompt: "住民と観光客の両方を呼び込み、地域経済を押し上げる", answer: "draw both residents and tourists, boosting the local economy", lesson: "EC1208", hint: "draw / boost", note: "分詞構文 ～ing で結果を続ける", tag: "長文（文化センター）", priority: 2 },
+  // Lesson EC1208: 穴埋め
+  { id: "EC1208-29", type: "blank", prompt: "offer local youth new avenues for artistic ___", answer: "expression", lesson: "EC1208", hint: "「表現」", note: "avenue＝手段・道", tag: "長文（文化センター）", priority: 2 },
+  // Lesson EC1208: 和文英訳
+  { id: "EC1208-30", type: "trans", prompt: "彼女の革新と創造性のレガシーに沿って", answer: "aligned with her legacy of innovation and creativity", lesson: "EC1208", hint: "aligned with", note: "legacy＝遺産・レガシー", tag: "長文（文化センター）", priority: 2 },
+  { id: "EC1208-31", type: "trans", prompt: "文化活動の拠点であるだけでなく、創造性と地域の誇りの象徴でもある", answer: "not only serve as a hub for cultural activity, but also as a beacon of creativity and community pride", lesson: "EC1208", hint: "not only A but also B / serve as", note: "長いので2つに区切って覚える", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-32", type: "trans", prompt: "次世代にインスピレーションを与え続ける", answer: "continues to inspire generations", lesson: "EC1208", hint: "continue to ～", note: "inspire＝刺激を与える", tag: "長文（文化センター）", priority: 2 },
+  { id: "EC1208-33", type: "trans", prompt: "9月30日（月）から改修工事が始まります。", answer: "Beginning on Monday, September 30, the renovation will start.", lesson: "EC1208", hint: "Beginning on ～", note: "アナウンスの冒頭は Beginning on Monday, September 30 だけでも使われる", tag: "アナウンス（改修）", priority: 2 },
+  { id: "EC1208-34", type: "trans", prompt: "工事期間は約2か月の見込みです。", answer: "This renovation is expected to last approximately 2 months.", lesson: "EC1208", hint: "be expected to last", note: "approximately＝約", tag: "アナウンス（改修）", priority: 2 },
+  { id: "EC1208-35", type: "trans", prompt: "正面入口は閉鎖されます。", answer: "The main entrance on Forest Avenue will be closed.", lesson: "EC1208", hint: "will be closed", note: "Forest Avenue 側の入口", tag: "アナウンス（改修）", priority: 2 },
+  // Lesson EC1208: 穴埋め
+  { id: "EC1208-36", type: "blank", prompt: "Please use the alternate entrance on School ___.", answer: "Street", lesson: "EC1208", hint: "通りの名前", note: "alternate entrance＝代わりの入口", tag: "アナウンス（改修）", priority: 2 },
+  // Lesson EC1208: 和文英訳
+  { id: "EC1208-37", type: "trans", prompt: "立入禁止区域は黄色いテープで明示されます。", answer: "Restricted areas will be clearly marked with yellow tape.", lesson: "EC1208", hint: "be marked with", note: "原文は restricted areas, which will be clearly marked with yellow tape", tag: "アナウンス（改修）", priority: 1 },
+  { id: "EC1208-38", type: "trans", prompt: "夕方5時以降はエスカレーターが停止します。", answer: "The escalators will be out of service after 5 PM.", lesson: "EC1208", hint: "out of service", note: "out of service＝使用停止", tag: "アナウンス（改修）", priority: 2 },
+  // Lesson EC1208: 誤文訂正
+  { id: "EC1208-39", type: "correct", prompt: "It is the last appeal for 22 months.", answer: "This renovation is expected to last approximately 2 months.", lesson: "EC1208", hint: "22→2、appeal→expected", note: "聞き間違い", tag: "アナウンス（改修）", priority: 2 },
+  { id: "EC1208-40", type: "correct", prompt: "Please use the alternative internet to access them all.", answer: "Please use the alternate entrance on School Street to access the mall.", lesson: "EC1208", hint: "alternate entrance / the mall", note: "聞き間違い", tag: "アナウンス（改修）", priority: 2 },
+  // Lesson EC1208: 発音・聞き取り
+  { id: "EC1208-41", type: "qa", prompt: "質問に合う応答は？　When are the revised guidelines being implemented?　A. In all our branches.　B. Because they are so helpful.　C. From the start of next quarter.", answer: "C. From the start of next quarter.", lesson: "EC1208", hint: "時期を問う質問", note: "When には時期で答える", tag: "Q&A", priority: 2 },
+  { id: "EC1208-42", type: "qa", prompt: "質問に合う応答は？　Has the marketing campaign been approved by management?　A. It has proved to be a valuable experience.　B. It's still under review.　C. No, they didn't join it.", answer: "B. It's still under review.", lesson: "EC1208", hint: "「まだ審査中」", note: "承認されたかへの答え", tag: "Q&A", priority: 2 },
+  { id: "EC1208-43", type: "qa", prompt: "質問に合う応答は？　What adjustments need to be made to the marketing plan?　A. Because the market is expanding.　B. We need to adjust it promptly.　C. Why don't we increase the advertising budget?", answer: "C. Why don't we increase the advertising budget?", lesson: "EC1208", hint: "具体的な調整案を提案している", note: "書き起こしが不完全なため、正解は音声で確認が必要", tag: "Q&A", priority: 2 },
+  // Lesson EC1208: 誤文訂正
+  { id: "EC1208-44", type: "correct", prompt: "When has a revised guideline been implemented?", answer: "When are the revised guidelines being implemented?", lesson: "EC1208", hint: "時制と複数形", note: "現在進行形の受動態 are being ＋ 過去分詞", tag: "Q&A", priority: 2 },
+  { id: "EC1208-45", type: "correct", prompt: "Plans are placed for regular cultural events.", answer: "Plans are in place for regular cultural events.", lesson: "EC1208", hint: "placed → in place", note: "in place＝整っている", tag: "長文（文化センター）", priority: 1 },
+  { id: "EC1208-46", type: "correct", prompt: "The center feature a permanent exhibition.", answer: "The center will feature a permanent exhibition.", lesson: "EC1208", hint: "未来の助動詞 will", note: "これから開館するので will", tag: "長文（文化センター）", priority: 2 },
+  // Lesson EC1208: カタカナ発音
+  { id: "EC1208-47", type: "kana", prompt: "permanent", answer: "[パ]ーマネント", lesson: "EC1208", hint: "第1音節を強く", note: "/ˈpɜːrmənənt/。「パーマネント」と平らに読まない", tag: "発音", priority: 1 },
+  { id: "EC1208-48", type: "kana", prompt: "interactive", answer: "インタ[ラ]クティヴ", lesson: "EC1208", hint: "強勢は -AC-", note: "/ˌɪntərˈæktɪv/。語尾の -tive は弱く", tag: "発音", priority: 1 },
+  { id: "EC1208-49", type: "kana", prompt: "emerging", answer: "イ[マ]ージング", lesson: "EC1208", hint: "強勢は -MER-", note: "/ɪˈmɜːrdʒɪŋ/。「エ」ではなく /ɪ/", tag: "発音", priority: 1 },
+  { id: "EC1208-50", type: "kana", prompt: "acoustic", answer: "ア[ク]ースティック", lesson: "EC1208", hint: "強勢は -KOO-", note: "/əˈkuːstɪk/", tag: "発音", priority: 1 },
+  { id: "EC1208-51", type: "kana", prompt: "tribute", answer: "[トリ]ビュート", lesson: "EC1208", hint: "第1音節 TRI", note: "/ˈtrɪbjuːt/", tag: "発音", priority: 2 },
+  { id: "EC1208-52", type: "kana", prompt: "beacon", answer: "[ビ]ーコン", lesson: "EC1208", hint: "強勢は BEE", note: "/ˈbiːkən/", tag: "発音", priority: 2 },
+  { id: "EC1208-53", type: "kana", prompt: "foster", answer: "[ファ]スター", lesson: "EC1208", hint: "「オ」ではなく「ア」", note: "/ˈfɑːstər/", tag: "発音", priority: 2 },
+  { id: "EC1208-54", type: "kana", prompt: "boost", answer: "[ブ]ースト", lesson: "EC1208", hint: "語尾 st は息を止めて終える", note: "/buːst/", tag: "発音", priority: 2 },
+  { id: "EC1208-55", type: "kana", prompt: "sustainability", answer: "サステイナ[ビ]リティ", lesson: "EC1208", hint: "強勢は -BI-", note: "/səˌsteɪnəˈbɪləti/。5音節", tag: "発音", priority: 1 },
+  { id: "EC1208-56", type: "kana", prompt: "solar", answer: "[ソ]ウラー", lesson: "EC1208", hint: "第1音節を強く", note: "/ˈsoʊlər/", tag: "発音", priority: 2 },
+  { id: "EC1208-57", type: "kana", prompt: "exhaust", answer: "イグ[ゾ]ースト", lesson: "EC1208", hint: "強勢は -ZOST-", note: "/ɪɡˈzɔːst/。h は読まない", tag: "発音", priority: 2 },
+  { id: "EC1208-58", type: "kana", prompt: "component", answer: "コン[ポ]ウネント", lesson: "EC1208", hint: "強勢は -PO-", note: "/kəmˈpoʊnənt/", tag: "発音", priority: 2 },
+  { id: "EC1208-59", type: "kana", prompt: "perception", answer: "パー[セ]プション", lesson: "EC1208", hint: "強勢は -SEP-", note: "/pərˈsepʃn/", tag: "発音", priority: 2 },
+  { id: "EC1208-60", type: "kana", prompt: "profound", answer: "プロ[ファ]ウンド", lesson: "EC1208", hint: "強勢は -FOUND", note: "/prəˈfaʊnd/", tag: "発音", priority: 2 },
+  { id: "EC1208-61", type: "kana", prompt: "internal", answer: "イン[タ]ーナル", lesson: "EC1208", hint: "強勢は -TUR-", note: "/ɪnˈtɜːrnl/", tag: "発音", priority: 2 },
+  { id: "EC1208-62", type: "kana", prompt: "prescription", answer: "プリス[クリ]プション", lesson: "EC1208", hint: "強勢は -SKRIP-", note: "/prɪˈskrɪpʃn/。pre は「プレ」でなく「プリ」", tag: "発音", priority: 2 },
+  { id: "EC1208-63", type: "kana", prompt: "generate", answer: "[ジェ]ネレイト", lesson: "EC1208", hint: "第1音節を強く", note: "/ˈdʒenəreɪt/。語末は「レイト」", tag: "発音", priority: 2 },
+  { id: "EC1208-64", type: "kana", prompt: "excess", answer: "イク[セ]ス", lesson: "EC1208", hint: "強勢は -CESS", note: "/ɪkˈses/。形容詞では前の「エ」を強く読むこともある", tag: "発音", priority: 2 },
   // Lesson PC1105: 和文英訳
   { id: "PC1105-01", type: "trans", prompt: "すみません、今のお話は私宛てでしたか、それとも娘宛てでしたか？", answer: "Sorry, was that for me or for my daughter?", lesson: "PC1105", hint: "was that for ~ or ~", note: "誰宛てか分からないときの安全弁", tag: "聞き返し", priority: 1 },
   { id: "PC1105-02", type: "trans", prompt: "つまり、次回ワークブックの12ページをやってくればいいんですね？", answer: "So, you mean we should review page 12 for next time?", lesson: "PC1105", hint: "So, you mean we should ~?", note: "結論だけオウム返し", tag: "確認", priority: 1 },
@@ -3443,7 +3518,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["EC1208", "V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3451,7 +3526,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "125";   // 診断表示用
+const APP_VER = "126";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
