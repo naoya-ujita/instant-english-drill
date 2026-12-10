@@ -2577,6 +2577,41 @@ const QUESTIONS = [
   { id: "DR1115-22", type: "kana", prompt: "withdrawal", answer: "ウィズ[ドロ]ーアル", lesson: "DR1115", hint: "ドローを強く", note: "th は濁る音。drawal を「ドロー」と伸ばす", tag: "発音", priority: 2 },
   { id: "DR1115-23", type: "kana", prompt: "prescription", answer: "プリス[クリ]プション", lesson: "DR1115", hint: "スクリを強く", note: "pre は「プレ」でなく「プリ」", tag: "発音", priority: 2 },
   { id: "DR1115-24", type: "kana", prompt: "tablet", answer: "[タ]ブリット", lesson: "DR1115", hint: "タを強く", note: "英語の発音は「タブレット」より「タブリット」に近い", tag: "発音", priority: 2 },
+  // Lesson DR1210: 和文英訳
+  { id: "DR1210-01", type: "trans", prompt: "今、ちゃんと眠れていますか？", answer: "Are you sleeping well right now?", lesson: "DR1210", hint: "sleep well", note: "「眠れている」は sleep well", tag: "睡眠", priority: 2 },
+  { id: "DR1210-02", type: "trans", prompt: "夜中に何回も目が覚めます。", answer: "I wake up several times during the night.", lesson: "DR1210", hint: "wake up", note: "「何回も」＝several times", tag: "症状", priority: 2 },
+  { id: "DR1210-03", type: "trans", prompt: "最近、夢をよく見ます。", answer: "I've been dreaming a lot lately.", lesson: "DR1210", hint: "dream", note: "「夢が多い」は dream a lot", tag: "症状", priority: 2 },
+  { id: "DR1210-04", type: "trans", prompt: "眠気が出るかもしれません。", answer: "This may make you a little drowsy.", lesson: "DR1210", hint: "drowsy", note: "副作用の説明で使う", tag: "説明", priority: 2 },
+  { id: "DR1210-05", type: "trans", prompt: "少量から始めましょう。", answer: "Let's start with a small dose.", lesson: "DR1210", hint: "dose", note: "「少量」＝small dose", tag: "方針", priority: 2 },
+  { id: "DR1210-06", type: "trans", prompt: "薬をだんだん減らして、やめていきましょう。", answer: "Let's gradually taper off the medication.", lesson: "DR1210", hint: "taper off", note: "taper off＝段階的に減らして止める", tag: "方針", priority: 1 },
+  { id: "DR1210-07", type: "trans", prompt: "次は別の薬に切り替えることになります。", answer: "We'll switch you to a different medication next.", lesson: "DR1210", hint: "switch to", note: "switch A to B", tag: "方針", priority: 2 },
+  { id: "DR1210-08", type: "trans", prompt: "副作用が心配なので、しばらく様子を見ましょう。", answer: "Since I'm concerned about side effects, let's keep an eye on things for a while.", lesson: "DR1210", hint: "keep an eye on", note: "「様子を見る」", tag: "説明", priority: 2 },
+  { id: "DR1210-09", type: "trans", prompt: "PTSDの症状がまた戻ってくることもあります。", answer: "Your PTSD symptoms may come back.", lesson: "DR1210", hint: "come back", note: "フラッシュバック＝flashback", tag: "説明", priority: 1 },
+  { id: "DR1210-10", type: "trans", prompt: "新しい環境に慣れていけるかどうかが、まず大事です。", answer: "Whether you can adjust to your new environment is the most important thing right now.", lesson: "DR1210", hint: "adjust to", note: "「慣れる」＝adjust to / get used to", tag: "方針", priority: 1 },
+  { id: "DR1210-11", type: "trans", prompt: "信頼できる人やセラピストを、少しずつ増やしていきましょう。", answer: "Let's gradually find more people and therapists you can trust.", lesson: "DR1210", hint: "you can trust", note: "「信頼できる」＝trustworthy / you can trust", tag: "方針", priority: 1 },
+  { id: "DR1210-12", type: "trans", prompt: "近づくほど、嫌われるのではという不安が強くなります。", answer: "The closer I get to someone, the more I fear being rejected.", lesson: "DR1210", hint: "the closer, the more / being rejected", note: "「嫌われる」＝be rejected", tag: "症状", priority: 1 },
+  { id: "DR1210-13", type: "trans", prompt: "以前の医師に何度も傷つけられてきました。", answer: "My previous doctors hurt me many times.", lesson: "DR1210", hint: "hurt", note: "「傷つけられる」＝be hurt", tag: "症状", priority: 2 },
+  { id: "DR1210-14", type: "trans", prompt: "信頼関係を築くのが難しいです。", answer: "It's hard for me to build trust.", lesson: "DR1210", hint: "build trust", note: "「信頼関係を築く」", tag: "症状", priority: 1 },
+  { id: "DR1210-15", type: "trans", prompt: "今は少し休養を取るつもりです。", answer: "For now, I'm going to take some time to rest.", lesson: "DR1210", hint: "take some time to rest", note: "「休養」＝rest / time off", tag: "方針", priority: 2 },
+  { id: "DR1210-16", type: "trans", prompt: "薬を減らして、代わりの薬を検討します。", answer: "We'll reduce the dose and consider an alternative.", lesson: "DR1210", hint: "reduce the dose / alternative", note: "「代わりの薬」＝alternative medication", tag: "方針", priority: 2 },
+  { id: "DR1210-17", type: "trans", prompt: "この薬は日本では承認されていません。", answer: "This medication isn't approved in Japan.", lesson: "DR1210", hint: "approved", note: "「承認」＝approval", tag: "説明", priority: 2 },
+  // Lesson DR1210: 穴埋め
+  { id: "DR1210-18", type: "blank", prompt: "I'm going to ___ the dose slowly.", answer: "reduce", lesson: "DR1210", hint: "減らす", note: "taper / lower でも可", tag: "方針", priority: 2 },
+  { id: "DR1210-19", type: "blank", prompt: "Please tell me if your symptoms get ___.", answer: "worse", lesson: "DR1210", hint: "悪化する", note: "get worse", tag: "説明", priority: 2 },
+  { id: "DR1210-20", type: "blank", prompt: "Let's see how you do over the next ___ days.", answer: "30", lesson: "DR1210", hint: "30日", note: "over the next 30 days", tag: "方針", priority: 2 },
+  // Lesson DR1210: 誤文訂正
+  { id: "DR1210-21", type: "correct", prompt: "I am have insomnia.", answer: "I have insomnia.", lesson: "DR1210", hint: "be動詞と一般動詞は一緒に使わない", note: "have は一般動詞", tag: "文法", priority: 2 },
+  { id: "DR1210-22", type: "correct", prompt: "I feels better after take medicine.", answer: "I feel better after taking the medicine.", lesson: "DR1210", hint: "主語と動詞、after ＋ -ing", note: "after taking", tag: "文法", priority: 2 },
+  { id: "DR1210-23", type: "correct", prompt: "I'm trust very hard.", answer: "It's very hard for me to trust people.", lesson: "DR1210", hint: "「信頼する」は動詞 trust", note: "It's hard for me to ～", tag: "文法", priority: 2 },
+  // Lesson DR1210: カタカナ発音
+  { id: "DR1210-24", type: "kana", prompt: "insomnia", answer: "イン[サ]ムニア", lesson: "DR1210", hint: "強勢は -SOM-", note: "/ɪnˈsɑːmniə/。「インソムニア」ではない", tag: "発音", priority: 2 },
+  { id: "DR1210-25", type: "kana", prompt: "flashback", answer: "[フラ]ッシュバック", lesson: "DR1210", hint: "flash を強く", note: "「バック」は弱く短く", tag: "発音", priority: 1 },
+  { id: "DR1210-26", type: "kana", prompt: "antidepressant", answer: "アンティディ[プレ]ッサント", lesson: "DR1210", hint: "de-PRESS-ant", note: "真ん中を強く", tag: "発音", priority: 2 },
+  { id: "DR1210-27", type: "kana", prompt: "borderline", answer: "[ボ]ーダーライン", lesson: "DR1210", hint: "BOR-der-line", note: "最初を強く", tag: "発音", priority: 2 },
+  { id: "DR1210-28", type: "kana", prompt: "trazodone", answer: "[トラ]ゾドウン", lesson: "DR1210", hint: "TRAZ-o-done", note: "最初の tra を強く", tag: "発音", priority: 2 },
+  { id: "DR1210-29", type: "kana", prompt: "mirtazapine", answer: "ミル[タ]ザピーン", lesson: "DR1210", hint: "mir-TAZ-a-peen", note: "真ん中の taz を強く", tag: "発音", priority: 2 },
+  { id: "DR1210-30", type: "kana", prompt: "migraine", answer: "[マ]イグレイン", lesson: "DR1210", hint: "MY-grain", note: "最初を強く", tag: "発音", priority: 2 },
+  { id: "DR1210-31", type: "kana", prompt: "therapist", answer: "[セ]ラピスト", lesson: "DR1210", hint: "THER-a-pist", note: "最初を強く。th は舌先を歯の間に", tag: "発音", priority: 2 },
   // Lesson DR360: 和文英訳
   { id: "DR360-01", type: "trans", prompt: "正直なところ、どうやってこの問題を解決すればいいのかまだ分かっていません。", answer: "To be honest, I still haven't figured out how to solve this problem.", lesson: "DR360", hint: "To be honest, ＋ figure out", note: "切り出し＋万能動詞。To be honest,（切り出し）＋ figure out（答え・方法を見つけ出す）の超頻出コンビ", tag: "Drill", priority: 1 },
   { id: "DR360-02", type: "trans", prompt: "実はね、電車に乗り遅れて、結局オフィスまで歩いて行くことになったんだ。", answer: "The thing is, I missed my train and ended up walking to the office.", lesson: "DR360", hint: "The thing is, ＋ end up -ing", note: "The thing is,（実は・要するに）で切り出し、end up＋動詞-ing（結局〜する羽目になる）でオチをつける", tag: "Drill", priority: 1 },
@@ -3518,7 +3553,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["EC1208", "V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["DR1210", "EC1208", "V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3526,7 +3561,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "126";   // 診断表示用
+const APP_VER = "127";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
