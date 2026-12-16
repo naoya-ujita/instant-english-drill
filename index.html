@@ -3438,6 +3438,42 @@ const QUESTIONS = [
   { id: "EC1208-62", type: "kana", prompt: "prescription", answer: "プリス[クリ]プション", lesson: "EC1208", hint: "強勢は -SKRIP-", note: "/prɪˈskrɪpʃn/。pre は「プレ」でなく「プリ」", tag: "発音", priority: 2 },
   { id: "EC1208-63", type: "kana", prompt: "generate", answer: "[ジェ]ネレイト", lesson: "EC1208", hint: "第1音節を強く", note: "/ˈdʒenəreɪt/。語末は「レイト」", tag: "発音", priority: 2 },
   { id: "EC1208-64", type: "kana", prompt: "excess", answer: "イク[セ]ス", lesson: "EC1208", hint: "強勢は -CESS", note: "/ɪkˈses/。形容詞では前の「エ」を強く読むこともある", tag: "発音", priority: 2 },
+  // Lesson EC1216: 和文英訳
+  { id: "EC1216-01", type: "trans", prompt: "なぜオフィスより在宅勤務を好むのですか？", answer: "Why do you prefer working from home instead of the office?", lesson: "EC1216", hint: "Why do you prefer ～ing?", note: "質問の型。「Why」の後で止まった箇所", tag: "Q&A", priority: 1 },
+  { id: "EC1216-02", type: "trans", prompt: "在宅勤務の方が好きです。", answer: "I prefer working from home.", lesson: "EC1216", hint: "prefer ～ing", note: "答えの基本形", tag: "Q&A", priority: 2 },
+  { id: "EC1216-03", type: "trans", prompt: "通勤時間が短くて済みます。", answer: "It allows for less commuting.", lesson: "EC1216", hint: "allow for ～", note: "理由は because 以外の言い方でも表せる", tag: "Q&A", priority: 2 },
+  { id: "EC1216-04", type: "trans", prompt: "いいえ、全くそうではありません。オフィスに行きます。", answer: "No, not at all. I'll go to the office.", lesson: "EC1216", hint: "not at all", note: "「No, no, no」と重ねず一度で言う", tag: "Q&A", priority: 1 },
+  { id: "EC1216-05", type: "trans", prompt: "紅茶とコーヒーどちらがいいですか？", answer: "Would you like tea or coffee?", lesson: "EC1216", hint: "Would you like A or B?", note: "「What do you like」型で詰まった。「Would you like～」を型で覚える", tag: "Q&A", priority: 1 },
+  { id: "EC1216-06", type: "trans", prompt: "いつから日本にいるのですか？", answer: "How long have you been in Japan?", lesson: "EC1216", hint: "How long have you been ～?", note: "「How」の後で止まった。現在完了で「どのくらい」を表す", tag: "Q&A", priority: 1 },
+  { id: "EC1216-07", type: "trans", prompt: "そうなんですね。（相槌）", answer: "Oh, really?", lesson: "EC1216", hint: "相槌", note: "相槌が出ないと会話が続かない。基本の相槌", tag: "相槌", priority: 1 },
+  { id: "EC1216-08", type: "trans", prompt: "乗客の皆様は、リアルタイムの最新情報を確認することをおすすめします。", answer: "Passengers are advised to check the real-time updates.", lesson: "EC1216", hint: "be advised to ～", note: "受動態。主語を「乗客」にすると「勧められている」の形になる", tag: "アナウンス", priority: 1 },
+  { id: "EC1216-09", type: "trans", prompt: "私は営業チームのためにニューヨーク行きの便を予約しました。", answer: "I booked flights to New York for the sales team.", lesson: "EC1216", hint: "book flights", note: "「Pirates team」と聞き違えた箇所", tag: "シャドーイング", priority: 1 },
+  { id: "EC1216-10", type: "trans", prompt: "この文化センターは住民と観光客の両方を引きつけると予想されています。", answer: "The cultural centre is expected to draw both residents and tourists.", lesson: "EC1216", hint: "be expected to ～", note: "draw が聞き取れなかった", tag: "シャドーイング", priority: 2 },
+  { id: "EC1216-11", type: "trans", prompt: "ありがとう、感謝します。", answer: "Thanks, I appreciate it.", lesson: "EC1216", hint: "appreciate", note: "感謝の決まり文句", tag: "相槌", priority: 2 },
+  // Lesson EC1216: 誤文訂正
+  { id: "EC1216-12", type: "correct", prompt: "Because of Hawaii.", answer: "Because of severe weather conditions.", lesson: "EC1216", hint: "weather", note: "「weather」を「web」「Hawaii」と聞き違えた", tag: "聞き取り", priority: 1 },
+  { id: "EC1216-13", type: "correct", prompt: "Passengers should check to... check.", answer: "Passengers should check the real-time updates.", lesson: "EC1216", hint: "check the ～", note: "check の後に目的語が必要", tag: "アナウンス", priority: 1 },
+  { id: "EC1216-14", type: "correct", prompt: "all train running on blue green and blue right", answer: "All trains running on the Green and Blue Lines are experiencing significant delays.", lesson: "EC1216", hint: "trains / Lines", note: "複数形の -s が抜けやすい。Lines の聞き取り", tag: "聞き取り", priority: 2 },
+  { id: "EC1216-15", type: "correct", prompt: "We anticipate that train will not return to normal.", answer: "We anticipate that the service will not return to normal.", lesson: "EC1216", hint: "service", note: "train を service と聞き違えた", tag: "聞き取り", priority: 2 },
+  // Lesson EC1216: カタカナ発音
+  { id: "EC1216-16", type: "kana", prompt: "experience", answer: "エクス[ペ]リエンス", lesson: "EC1216", hint: "語頭は「エクス」寄り", note: "強勢は -PE-。最後の -ence は「エンス」", tag: "発音", priority: 1 },
+  { id: "EC1216-17", type: "kana", prompt: "postage", answer: "[ポ]ステッジ", lesson: "EC1216", hint: "-tage", note: "「テッジ」（g は j の音）", tag: "発音", priority: 1 },
+  { id: "EC1216-18", type: "kana", prompt: "resolutely", answer: "[レ]ゾルートリー", lesson: "EC1216", hint: "副詞の -ly", note: "強勢は最初の RE。「リー」で終わる", tag: "発音", priority: 1 },
+  { id: "EC1216-19", type: "kana", prompt: "weather", answer: "[ウェ]ザー", lesson: "EC1216", hint: "th", note: "舌を歯に挟んで「ゼ」", tag: "発音", priority: 1 },
+  { id: "EC1216-20", type: "kana", prompt: "significant", answer: "シグ[ニ]フィカント", lesson: "EC1216", hint: "強勢は -NIF-", note: "sig-NIF-i-cant。「ニ」を強く", tag: "発音", priority: 2 },
+  { id: "EC1216-21", type: "kana", prompt: "anticipate", answer: "アン[ティ]シペイト", lesson: "EC1216", hint: "an-TIC-i-pate", note: "「ティ」を強めに", tag: "発音", priority: 2 },
+  { id: "EC1216-22", type: "kana", prompt: "urgent", answer: "[ア]ージェント", lesson: "EC1216", hint: "ur", note: "「ア」を長めに伸ばす", tag: "発音", priority: 2 },
+  { id: "EC1216-23", type: "kana", prompt: "indigestion", answer: "インディ[ジェ]スチョン", lesson: "EC1216", hint: "-tion", note: "強勢は -GES-。語尾は「チョン」", tag: "発音", priority: 2 },
+  { id: "EC1216-24", type: "kana", prompt: "inconvenience", answer: "インコン[ビ]ニエンス", lesson: "EC1216", hint: "-cience", note: "強勢は -VEE-。語尾は「ニエンス」", tag: "発音", priority: 2 },
+  { id: "EC1216-25", type: "kana", prompt: "representative", answer: "レプリ[ゼ]ンタティブ", lesson: "EC1216", hint: "-ive", note: "強勢は -ZEN-。語尾は「ティブ」", tag: "発音", priority: 2 },
+  { id: "EC1216-26", type: "kana", prompt: "apologize", answer: "ア[ポ]ロジャイズ", lesson: "EC1216", hint: "-ize", note: "強勢は -POL-。語尾は「ジャイズ」", tag: "発音", priority: 2 },
+  // Lesson EC1216: 穴埋め
+  { id: "EC1216-27", type: "blank", prompt: "Please speak with a station ___.", answer: "representative", lesson: "EC1216", hint: "係員", note: "アナウンス定型", tag: "アナウンス", priority: 2 },
+  { id: "EC1216-28", type: "blank", prompt: "We ___ that service will not return to normal.", answer: "anticipate", lesson: "EC1216", hint: "予想する", note: "We anticipate that ～", tag: "アナウンス", priority: 2 },
+  { id: "EC1216-29", type: "blank", prompt: "...until later this ___.", answer: "evening", lesson: "EC1216", hint: "今晩", note: "時間の表現", tag: "アナウンス", priority: 2 },
+  { id: "EC1216-30", type: "blank", prompt: "We have experienced significant ___.", answer: "delays", lesson: "EC1216", hint: "遅延", note: "名詞形", tag: "アナウンス", priority: 2 },
+  { id: "EC1216-31", type: "blank", prompt: "We apologize for any ___.", answer: "inconvenience", lesson: "EC1216", hint: "不便", note: "謝罪の定型", tag: "アナウンス", priority: 2 },
+  { id: "EC1216-32", type: "blank", prompt: "Thank you for your ___.", answer: "patience", lesson: "EC1216", hint: "辛抱", note: "締めの定型", tag: "アナウンス", priority: 2 },
   // Lesson PC1105: 和文英訳
   { id: "PC1105-01", type: "trans", prompt: "すみません、今のお話は私宛てでしたか、それとも娘宛てでしたか？", answer: "Sorry, was that for me or for my daughter?", lesson: "PC1105", hint: "was that for ~ or ~", note: "誰宛てか分からないときの安全弁", tag: "聞き返し", priority: 1 },
   { id: "PC1105-02", type: "trans", prompt: "つまり、次回ワークブックの12ページをやってくればいいんですね？", answer: "So, you mean we should review page 12 for next time?", lesson: "PC1105", hint: "So, you mean we should ~?", note: "結論だけオウム返し", tag: "確認", priority: 1 },
@@ -3553,7 +3589,7 @@ const JE_QUOTA = 21;
 /* 補充の優先順: RECENT（最近追加した問題）→ PRIORITY_UNITS の英作文 → 文の変形 → 英作文の枠 → その他。
    覚えていない分を順に1周に入れる。ただし最新の段だけで埋めず、OLD_QUOTA 件は一つ前の段以降（少し古めの問題）から混ぜる。
    問題を追加したら RECENT を書き換える */
-const RECENT_LESSONS = [["DR1210", "EC1208", "V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
+const RECENT_LESSONS = [["EC1216", "DR1210", "EC1208", "V2", "EC1201B", "EC1201", "D1", "DR360", "EC1123C", "EC1123B", "EC1123", "EC1118", "WB1117", "C1", "WG1117", "V1", "18", "DR1115", "17", "EC1112", "PH1", "unit:indirectq", "unit:reladv", "unit:relpro", "unit:prep", "unit:word", "unit:pp3", "unit:inf4"], ["16", "EC1110", "EC1110B"], "PC1105", ["EC1104", "EC1104B"], "EC1027"]; // "unit:〜" は英作文の単元 // 最近追加したレッスン（先頭ほど先に出す。配列は同じ段）
 const RECENT_UNITS = ["cushion", "there", "partic", "talk"]; // 最近追加した英作文の単元（レッスンの次）
 const PRIORITY_UNITS = ["can", "ableto", "must", "haveto"];
 /* 1周のうち、最新の段（RECENT_LESSONS の先頭）以外から入れる数と、そのうち同じ段から入れる上限 */
@@ -3561,7 +3597,7 @@ const OLD_QUOTA = 8, OLD_CAP = 4;
 const DECK_RULE = 14;  // 補充ルールの版。変えると次回に1周分を組み直す
 /* 1日に覚える目標数。「今日 あと N」として表示し、ホーム画面のアイコンのバッジにも出す（対応端末のみ） */
 const DAILY_GOAL = 100;
-const APP_VER = "127";   // 診断表示用
+const APP_VER = "128";   // 診断表示用
 
 const UNITS = { ...COMPOSE_UNITS, ...PRON_UNITS, ...QUIZ_UNITS };
 const tagNote = (s) => [s.lesson ? "Lesson " + s.lesson : "", s.tag ? "文法: " + s.tag : "", s.note || ""].filter(Boolean).join(" · ");
